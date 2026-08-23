@@ -7,27 +7,20 @@ export type ProjectStatus =
 export interface GalleryImage {
   src: string;
   alt: string;
-  /** editorial layout hint: wide images span both columns */
-  span?: "full" | "half";
+  caption: string;
+  span?: "wide" | "tall" | "standard";
+}
+
+export interface ProjectSpec {
+  label: string;
+  value: string;
 }
 
 export interface ProjectDetail {
-  /** Long-form editorial description, split into paragraphs */
-  description: string[];
-  /** Architect / design lead */
-  architect?: string;
-  /** Interior designer */
-  interiors?: string;
-  /** Gross sq ft */
-  sqft?: string;
-  /** Lot size */
-  lot?: string;
-  /** Bedrooms */
-  beds?: string;
-  /** Construction duration */
-  duration?: string;
-  /** Key material notes */
-  materials?: string[];
+  intro: string;
+  paragraphs: string[];
+  specs: ProjectSpec[];
+  materials: string[];
   gallery: GalleryImage[];
 }
 
@@ -42,7 +35,7 @@ export interface Project {
   image: string;
   blurb: string;
   featured?: boolean;
-  detail?: ProjectDetail;
+  detail: ProjectDetail;
 }
 
 export interface MediaItem {

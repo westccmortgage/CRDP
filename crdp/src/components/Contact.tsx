@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
@@ -25,39 +25,11 @@ const locations = [
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSending(true);
-    setError("");
-
-    const form = e.currentTarget;
-    const data = {
-      name: (form.elements.namedItem("name") as HTMLInputElement).value,
-      email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
-      projectType: (form.elements.namedItem("projectType") as HTMLSelectElement).value,
-      location: (form.elements.namedItem("location") as HTMLSelectElement).value,
-      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
-    };
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!res.ok) throw new Error("Send failed");
-      setSent(true);
-    } catch {
-      setError("Something went wrong. Please email us directly at crdpartners2020@gmail.com");
-    } finally {
-      setSending(false);
-    }
+    // Form backend can be connected later. For now this is client-side only.
+    setSent(true);
   };
 
   return (
@@ -79,8 +51,8 @@ export default function Contact() {
 
             <div className="mt-12 space-y-6">
               <ContactLine label="Studio" value="Los Angeles, California" />
-              <ContactLine label="Email" value="crdpartners2020@gmail.com" />
-              <ContactLine label="Telephone" value="+1 (323) 886-5557" />
+              <ContactLine label="Email" value="inquiries@crdp.dev" />
+              <ContactLine label="Telephone" value="+1 (310) 555-0147" />
             </div>
           </Reveal>
         </div>
@@ -108,7 +80,6 @@ export default function Contact() {
               </motion.div>
             ) : (
               <form
-                ref={formRef}
                 onSubmit={handleSubmit}
                 className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2"
               >
@@ -132,18 +103,13 @@ export default function Contact() {
                   />
                 </div>
 
-                {error && (
-                  <p className="sm:col-span-2 text-[0.72rem] text-red-600">{error}</p>
-                )}
-
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    disabled={sending}
-                    className="group relative w-full overflow-hidden bg-ink px-9 py-5 text-[0.7rem] uppercase tracking-luxe text-ivory transition-opacity duration-300 disabled:opacity-60 sm:w-auto"
+                    className="group relative w-full overflow-hidden bg-ink px-9 py-5 text-[0.7rem] uppercase tracking-luxe text-ivory sm:w-auto"
                   >
                     <span className="relative z-10 transition-colors duration-500 group-hover:text-ink">
-                      {sending ? "Sending…" : "Submit Inquiry"}
+                      Submit Inquiry
                     </span>
                     <span className="absolute inset-0 -translate-x-full bg-champagne transition-transform duration-500 ease-luxe group-hover:translate-x-0" />
                   </button>

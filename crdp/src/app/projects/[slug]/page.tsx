@@ -1,31 +1,26 @@
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
 import { projects } from "@/data/projects";
 import ProjectDetail from "./ProjectDetail";
 
-interface Props {
-  params: { slug: string };
-}
-
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.id }));
+  return projects.map((project) => ({ slug: project.id }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export function generateMetadata({ params }: { params: { slug: string } }) {
   const project = projects.find((p) => p.id === params.slug);
   if (!project) return {};
   return {
-    title: `${project.name} — CRDP`,
+    title: `${project.name} | California Residential Development Partners`,
     description: project.blurb,
   };
 }
 
-export default function Page({ params }: Props) {
-  const project = projects.find((p) => p.id === params.slug);
+export default function ProjectPage({ params }: { params: { slug: string } }) {
+  const index = projects.findIndex((p) => p.id === params.slug);
+  const project = projects[index];
   if (!project) notFound();
 
-  const currentIndex = projects.findIndex((p) => p.id === params.slug);
-  const nextProject = projects[(currentIndex + 1) % projects.length];
+  const nextProject = projects[(index + 1) % projects.length];
 
   return <ProjectDetail project={project} nextProject={nextProject} />;
 }
