@@ -1,5 +1,5 @@
 [build]
-  base = "crdp"
+  base = "crdp 3"
   command = "npm run build"
   publish = ".next"
 
