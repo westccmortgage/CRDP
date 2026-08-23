@@ -43,8 +43,8 @@ export default function ResilientConstruction() {
         <Reveal delay={0.08} className="mt-12">
           <div className="relative aspect-[16/9] overflow-hidden bg-ink shadow-[0_24px_70px_rgba(21,19,15,0.10)]">
             <Image
-              src="/images/fire-resilient-steel-construction.webp"
-              alt="Cold-formed steel framing and structural assembly during residential construction"
+              src="/images/fire-resilient-steel-construction.svg"
+              alt="Cold-formed steel framing construction approach"
               fill
               sizes="(min-width: 1440px) 1400px, 100vw"
               className="object-cover"
