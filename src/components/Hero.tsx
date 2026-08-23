@@ -1,66 +1,53 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+const heroImages = [
+  "/images/projects/1142-bienveneda-06-1800x1200.jpg",
+  "/images/projects/1027-iliff-01-1680x1149.jpg",
+  "/images/projects/3001-hutton-place-01-2560x1920.jpg",
+];
+
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const onReady = () => setLoaded(true);
-    if (v.readyState >= 3) setLoaded(true);
-    v.addEventListener("canplay", onReady);
-    // Ensure programmatic autoplay on mobile Safari
-    v.play().catch(() => {});
-    return () => v.removeEventListener("canplay", onReady);
-  }, []);
-
   return (
     <section
       id="top"
       className="grain relative flex h-[100svh] min-h-[640px] w-full items-center justify-center overflow-hidden bg-ink"
     >
-      {/* Poster fallback / fast first paint */}
+      {/* Cinematic real-project sequence. Replace with final project film when supplied. */}
+      <div className="absolute inset-0">
+        {heroImages.map((image, index) => (
+          <motion.div
+            key={image}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${image})` }}
+            initial={{ opacity: index === 0 ? 1 : 0, scale: 1.02 }}
+            animate={{
+              opacity: [0, 1, 1, 0],
+              scale: [1.02, 1.04, 1.08, 1.1],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: index * 6,
+              times: [0, 0.08, 0.78, 1],
+            }}
+          />
+        ))}
+      </div>
+
       <div
         aria-hidden
-        className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
-          loaded ? "opacity-0" : "opacity-100"
-        }`}
-        style={{ backgroundImage: "url(/images/hero-poster.jpg)" }}
-      />
-
-      <video
-        ref={videoRef}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ${
-          loaded ? "opacity-100" : "opacity-0"
-        }`}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/images/hero-poster.jpg"
-      >
-        <source src="/videos/hero.webm" type="video/webm" />
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
-
-      {/* Cinematic gradient overlays */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/70"
+        className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/28 to-ink/72"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_30%,rgba(21,19,15,0.55)_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_28%,rgba(21,19,15,0.58)_100%)]"
       />
 
-      {/* Content */}
       <div className="relative z-10 mx-auto flex max-w-[1100px] flex-col items-center px-6 text-center text-ivory">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -127,7 +114,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
