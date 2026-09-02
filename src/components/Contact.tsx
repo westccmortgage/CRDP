@@ -23,13 +23,52 @@ const locations = [
   "Other Los Angeles",
 ];
 
+const INBOX = "westccmortgage@gmail.com";
+
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [mailto, setMailto] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Form backend can be connected later. For now this is client-side only.
-    setSent(true);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.set("form-name", "contact");
+    data.set("page", typeof window === "undefined" ? "" : window.location.href);
+    setSending(true);
+    setMailto("");
+    try {
+      const body = new URLSearchParams();
+      data.forEach((value, key) => body.append(key, value.toString()));
+      // Post to the static schema file: every route here is served by the Next
+      // runtime, which would answer 200 and never hand the body to Netlify.
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setSent(true);
+    } catch {
+      // Rather than tell someone it was sent when it was not, hand them an email.
+      const lines = [
+        `Name: ${data.get("name") ?? ""}`,
+        `Email: ${data.get("email") ?? ""}`,
+        `Phone: ${data.get("phone") ?? ""}`,
+        `Project type: ${data.get("projectType") ?? ""}`,
+        `Location: ${data.get("location") ?? ""}`,
+        "",
+        String(data.get("message") ?? ""),
+      ];
+      setMailto(
+        `mailto:${INBOX}?subject=${encodeURIComponent(
+          "California RDP — website inquiry"
+        )}&body=${encodeURIComponent(lines.join("\n"))}`
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -83,6 +122,14 @@ export default function Contact() {
                 onSubmit={handleSubmit}
                 className="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2"
               >
+                <input
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px]"
+                />
                 <Field label="Name" name="name" required />
                 <Field label="Email" name="email" type="email" required />
                 <Field label="Phone" name="phone" type="tel" />
@@ -106,13 +153,25 @@ export default function Contact() {
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    className="group relative w-full overflow-hidden bg-ink px-9 py-5 text-[0.7rem] uppercase tracking-luxe text-ivory sm:w-auto"
+                    disabled={sending}
+                    className="group relative w-full overflow-hidden bg-ink px-9 py-5 text-[0.7rem] uppercase tracking-luxe text-ivory disabled:opacity-60 sm:w-auto"
                   >
                     <span className="relative z-10 transition-colors duration-500 group-hover:text-ink">
-                      Submit Inquiry
+                      {sending ? "Sending…" : "Submit Inquiry"}
                     </span>
                     <span className="absolute inset-0 -translate-x-full bg-champagne transition-transform duration-500 ease-luxe group-hover:translate-x-0" />
                   </button>
+                  {mailto && (
+                    <p
+                      role="alert"
+                      className="mt-4 text-sm font-light text-graphite/80"
+                    >
+                      Sending failed.{" "}
+                      <a href={mailto} className="text-gold underline">
+                        Send your inquiry by email instead →
+                      </a>
+                    </p>
+                  )}
                 </div>
               </form>
             )}
