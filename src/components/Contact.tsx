@@ -23,7 +23,7 @@ const locations = [
   "Other Los Angeles",
 ];
 
-const INBOX = "westccmortgage@gmail.com";
+const INBOX = "calirdpartners@gmail.com";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
