@@ -91,7 +91,7 @@ export default function Contact() {
             <div className="mt-12 space-y-6">
               <ContactLine label="Studio" value="Los Angeles, California" />
               <ContactLine label="Email" value="inquiries@crdp.dev" />
-              <ContactLine label="Telephone" value="+1 (310) 555-0147" />
+              <ContactLine label="Telephone" value="+1 (310) 686-5053" />
             </div>
           </Reveal>
         </div>
