@@ -23,7 +23,7 @@ const locations = [
   "Other Los Angeles",
 ];
 
-const INBOX = "calirdpartners@gmail.com";
+const INBOX = "info@californiardp.com";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -90,7 +90,7 @@ export default function Contact() {
 
             <div className="mt-12 space-y-6">
               <ContactLine label="Studio" value="Los Angeles, California" />
-              <ContactLine label="Email" value="inquiries@crdp.dev" />
+              <ContactLine label="Email" value={INBOX} />
               <ContactLine label="Telephone" value="+1 (310) 686-5053" />
             </div>
           </Reveal>
@@ -253,7 +253,9 @@ function ContactLine({ label, value }: { label: string; value: string }) {
   return (
     <div className="border-b border-sand/50 pb-5">
       <p className="text-[0.6rem] uppercase tracking-luxe text-stone">{label}</p>
-      <p className="mt-1.5 font-display text-xl font-light text-ink">{value}</p>
+      <p className="mt-1.5 font-display text-xl font-light text-ink">
+        {label === "Email" ? <a href={`mailto:${value}`}>{value}</a> : value}
+      </p>
     </div>
   );
 }
