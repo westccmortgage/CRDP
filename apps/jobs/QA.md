@@ -1,0 +1,7 @@
+# QA status — 24 December 2026
+
+- Node syntax checks passed.
+- All 8 isolated SQLite integration test suites pass: auth replay, anti-bot, rate and origin controls; worker/employer isolation; actual persistent match; one-position concurrent acceptance; contact only after mutual consent; dual start/completion; blind reviews; synthetic email verification, opt-out and owner job closure; classification/region/pay/date controls; license hold; block/report; data persistence and encrypted phone.
+- Actual browser test passed on Chromium in two independent contexts: desktop 1320×900, mobile 390×844. Checked both EN/ES and mobile home CTA, fictional OTP, catalogue drill-down, text suggestions without auto-selection, synthetic employer post, actual worker matching, consented interest and employer acceptance, mutual phone release, dual start/completion, blind reviews. No JavaScript errors detected; no horizontal overflow.
+- Local preview only, synthetic records and fictional numbers. No actual provider messages or database migrations. PostgreSQL live adapter unverified against a separate hosted project; no live deploy; no SMS delivery scheduler/A2P/STOP workflow activated. Human legal, privacy and security review remain release gates.
+- QA artifacts are captured from actual local browser, not design mockups. Browser test script can be rerun with Python Playwright and a supported Chromium executable.
