@@ -36,6 +36,23 @@ export default function Contact() {
     const data = new FormData(form);
     data.set("form-name", "contact");
     data.set("page", typeof window === "undefined" ? "" : window.location.href);
+    if (typeof window !== "undefined") {
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        let stored: Record<string, string> = {};
+        const raw = window.localStorage.getItem("cng_utm_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.d && typeof parsed.d === "object") stored = parsed.d;
+        }
+        for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+          const v = sp.get(k) || stored[k] || "";
+          if (v) data.set(k, String(v).slice(0, 120));
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
     setSending(true);
     setMailto("");
     try {
