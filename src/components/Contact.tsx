@@ -106,9 +106,24 @@ export default function Contact() {
             </p>
 
             <div className="mt-12 space-y-6">
-              <ContactLine label="Studio" value="Los Angeles, California" />
+              <ContactLine label="Studio" value="Los Angeles, California (Licensed Residential Builder)" />
               <ContactLine label="Email" value={INBOX} />
               <ContactLine label="Telephone" value="+1 (310) 686-5053" />
+            </div>
+
+            <div className="mt-10 space-y-4 border-t border-ink/10 pt-8 text-xs leading-relaxed text-graphite/80">
+              <div>
+                <h3 className="font-medium text-ink">What Los Angeles neighborhoods does CRDP develop in?</h3>
+                <p>We execute ground-up residences across 5 prime corridors: Beverly Hills, Brentwood, Sherman Oaks, Mandeville Canyon, and Pacific Palisades.</p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink">How does CRDP handle hillside vs. flat-lot structural engineering?</h3>
+                <p>From 3-foot reinforced concrete first-floor retaining walls on Beverly Hills hillside estates (301 Hilltop Pl) to flat-lot compounds (3001 Hutton Pl), 100% of grading and structural execution is managed in-house.</p>
+              </div>
+              <div>
+                <h3 className="font-medium text-ink">How do landowners or capital partners initiate a private review?</h3>
+                <p>Submit your parcel or project scope via this confidential intake form or contact {INBOX} directly for a 48-hour principal review.</p>
+              </div>
             </div>
           </Reveal>
         </div>
