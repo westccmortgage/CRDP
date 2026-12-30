@@ -129,7 +129,7 @@ export default function Contact() {
         </div>
 
         {/* Form */}
-        <div className="lg:col-span-7">
+        <div id="consultation" className="scroll-mt-24 lg:col-span-7">
           <Reveal delay={0.1}>
             {sent ? (
               <motion.div
